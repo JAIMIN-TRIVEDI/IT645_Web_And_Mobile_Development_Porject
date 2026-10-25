@@ -1,0 +1,18 @@
+# Environment & Sensitive Config
+.env
+*.env
+.env.*
+
+# Build Artifacts & Logs
+dist/
+frontend/dist/
+logs/
+*.log
+
+# VS Code workspace 
+.vscode/
+tests.zip
+frontend/package-lock.json
+frontend/node_modules/  
+tests/node_modules/
+backend/node_modules/
