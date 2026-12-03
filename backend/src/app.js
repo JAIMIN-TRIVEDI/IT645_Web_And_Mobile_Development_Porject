@@ -18,18 +18,6 @@ import supportRoutes from "./routes/supportRoutes.js";
 
 
 const app = express();
-app.use(cors({
-  origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
-    return callback(new Error(`CORS blocked for origin: ${origin}`));
-  },
-  credentials: true
-}));
-
-app.use(express.json());
-app.use(cookieParser());
 
 const DEFAULT_DEV_ORIGINS = ["http://localhost:5173"];
 const DEFAULT_PROD_ORIGINS = ["https://hostezy-frontend.vercel.app"];
@@ -44,6 +32,18 @@ const allowedOrigins = envOrigins.length > 0
 
 
 
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS blocked for origin: ${origin}`));
+  },
+  credentials: true
+}));
+
+app.use(express.json());
+app.use(cookieParser());
 
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/user", userRoutes);
