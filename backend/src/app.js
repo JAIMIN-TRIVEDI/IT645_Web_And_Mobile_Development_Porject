@@ -18,19 +18,6 @@ import supportRoutes from "./routes/supportRoutes.js";
 
 
 const app = express();
-
-const DEFAULT_DEV_ORIGINS = ["http://localhost:5173"];
-const DEFAULT_PROD_ORIGINS = ["https://hostezy.netlify.app"];
-
-const envOrigins = process.env.FRONTEND_URL
-  ? process.env.FRONTEND_URL.split(",").map((origin) => origin.trim()).filter(Boolean)
-  : [];
-
-const allowedOrigins = envOrigins.length > 0
-  ? envOrigins
-  : (process.env.NODE_ENV === "production" ? DEFAULT_PROD_ORIGINS : DEFAULT_DEV_ORIGINS);
-
-
 app.use(cors({
   origin(origin, callback) {
     if (!origin || allowedOrigins.includes(origin)) {
@@ -43,6 +30,19 @@ app.use(cors({
 
 app.use(express.json());
 app.use(cookieParser());
+
+const DEFAULT_DEV_ORIGINS = ["http://localhost:5173"];
+const DEFAULT_PROD_ORIGINS = ["https://hostezy-frontend.vercel.app"];
+
+const envOrigins = process.env.FRONTEND_URL
+  ? process.env.FRONTEND_URL.split(",").map((origin) => origin.trim()).filter(Boolean)
+  : [];
+
+const allowedOrigins = envOrigins.length > 0
+  ? envOrigins
+  : (process.env.NODE_ENV === "production" ? DEFAULT_PROD_ORIGINS : DEFAULT_DEV_ORIGINS);
+
+
 
 
 app.use("/api/v1/auth", authRoutes);
