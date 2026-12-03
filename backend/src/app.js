@@ -19,28 +19,39 @@ import supportRoutes from "./routes/supportRoutes.js";
 
 const app = express();
 
-const DEFAULT_DEV_ORIGINS = ["http://localhost:5173"];
-const DEFAULT_PROD_ORIGINS = ["https://hostezy-frontend.vercel.app"];
+// const DEFAULT_DEV_ORIGINS = ["http://localhost:5173"];
+// const DEFAULT_PROD_ORIGINS = ["https://hostezy-frontend.vercel.app"];
 
 const envOrigins = process.env.FRONTEND_URL
   ? process.env.FRONTEND_URL.split(",").map((origin) => origin.trim()).filter(Boolean)
   : [];
 
-const allowedOrigins = envOrigins.length > 0
-  ? envOrigins
-  : (process.env.NODE_ENV === "production" ? DEFAULT_PROD_ORIGINS : DEFAULT_DEV_ORIGINS);
 
-
+const allowedOrigins = [
+  "https://hostezy-frontend.vercel.app",
+  "http://localhost:5173",
+  ...(process.env.FRONTEND_URL || "")
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean)
+];
 
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
+    const normalizedOrigin = origin?.replace(/\/+$/, "");
+
+    if (!origin || allowedOrigins.includes(normalizedOrigin)) {
       return callback(null, true);
     }
+
+    console.error("CORS blocked for origin:", origin);
     return callback(new Error(`CORS blocked for origin: ${origin}`));
   },
-  credentials: true
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
 
 app.use(express.json());
 app.use(cookieParser());
