@@ -445,7 +445,6 @@ function HostelFormDialog({ open, onClose, onSubmit, initialData = null, loading
             <Select
               label="Hostel Type"
               value={formData.type}
-              disabled
               onChange={(e) => handleChange('type', e.target.value)}
             >
               <MenuItem value="boy">Boys</MenuItem>
